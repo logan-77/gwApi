@@ -173,6 +173,15 @@ Global Const $aOutpostSeitung[][] = [ _
     [17709, 13868], _ ; Rare Material Trader
     [16412, 12619] _ ; Rune Trader
 ]
+
+Global Const $aOutpostLongeye[][] = [ _
+    [$GC_I_MAP_ID_LONGEYES_LEDGE, $GC_I_MAP_ID_LONGEYES_LEDGE], _ ; MapID
+    [-23150, 14915], _ ; Base
+    [-23096, 15012], _ ; Merchant
+    [0, 0], _ ; Material Trader
+    [0, 0], _ ; Rare Material Trader
+    [0, 0] _ ; Rune Trader
+]
 #EndRegion NPC XY
 
 #Region Weapons
