@@ -1062,7 +1062,7 @@ Func IdentifyItem(ByRef $pItem, $pIdKit = FindIDKit())
 EndFunc ;==>IdentifyItem
 
 ;~ identify all weapons in inventory (talk to a merchant beforehand)
-Func IdentifyWeapons($bWhite = False)
+Func IdentifyWeapons($bSupKit = False, $bWhite = False)
     If Not GetIsOutpost() Then Return
 
     Local Static $tItemStruct = DllStructCreate($ITEM_STRUCT_TEMPLATE)
@@ -1096,7 +1096,11 @@ Func IdentifyWeapons($bWhite = False)
                 MinMaxGold()
                 Other_PingSleep(250)
 
-                BuyIDKit()
+                If $bSupKit Then
+                    BuySuperiorIDKit()
+                Else
+                    BuyIDKit()
+                EndIf
 
                 $pKit = FindIDKit()
                 $iUses = @extended
@@ -2001,7 +2005,7 @@ Func IsEventItem($iModelID)
     ;~ If $iModelID = $GC_I_MODELID_HONEYCOMB Then Return True
     ;~ If $iModelID = $GC_I_MODELID_SUGARY_BLUE_DRINK Then Return True
     ;~ ;~ Alcohol
-    If $iModelID = $GC_I_MODELID_HARD_APPLE_CIDER Then Return True
+    ;~ If $iModelID = $GC_I_MODELID_HARD_APPLE_CIDER Then Return True
     ;~ If $iModelID = $GC_I_MODELID_HUNTERS_ALE Then Return True
     ;~ If $iModelID = $GC_I_MODELID_KRYTAN_BRANDY Then Return True
     ;~ ;~ Party Points
@@ -2029,22 +2033,22 @@ Func IsEventItem($iModelID)
     ;~ If $iModelID = $GC_I_MODELID_TRICK_OR_TREAT_BAGS Then Return True
     
     ; Special Treats Week
-    If $iModelID = $GC_I_MODELID_PUMPKIN_PIE Then Return True ; + Hard Apple Cider, see above
+    ;~ If $iModelID = $GC_I_MODELID_PUMPKIN_PIE Then Return True ; + Hard Apple Cider, see above
     
     ; Wintersday
-    ;~ If $iModelID = $GC_I_MODELID_CC_SHARDS Then Return True
-    ;~ If $iModelID = $GC_I_MODELID_EGGNOG Then Return True
-    ;~ If $iModelID = $GC_I_MODELID_SPIKED_EGGNOGG Then Return True
-    ;~ If $iModelID = $GC_I_MODELID_FRUITCAKE Then Return True
-    ;~ If $iModelID = $GC_I_MODELID_SNOWMAN_SUMMONER Then Return True
+    If $iModelID = $GC_I_MODELID_CC_SHARDS Then Return True
+    If $iModelID = $GC_I_MODELID_EGGNOG Then Return True
+    If $iModelID = $GC_I_MODELID_SPIKED_EGGNOGG Then Return True
+    If $iModelID = $GC_I_MODELID_FRUITCAKE Then Return True
+    If $iModelID = $GC_I_MODELID_SNOWMAN_SUMMONER Then Return True
         
-    ;~ If $iModelID = $GC_I_MODELID_FROSTY_TONIC Then Return True
-    ;~ If $iModelID = $GC_I_MODELID_MISCHIEVOUS_TONIC Then Return True
-    ;~ If $iModelID = $GC_I_MODELID_YULETIDE_TONIC Then Return True
+    If $iModelID = $GC_I_MODELID_FROSTY_TONIC Then Return True
+    If $iModelID = $GC_I_MODELID_MISCHIEVOUS_TONIC Then Return True
+    If $iModelID = $GC_I_MODELID_YULETIDE_TONIC Then Return True
     
-    ;~ If $iModelID = $GC_I_MODELID_WINTERGREEN_CC Then Return True
-    ;~ If $iModelID = $GC_I_MODELID_RAINBOW_CC Then Return True
-    ;~ If $iModelID = $GC_I_MODELID_PEPPERMINT_CC Then Return True
+    If $iModelID = $GC_I_MODELID_WINTERGREEN_CC Then Return True
+    If $iModelID = $GC_I_MODELID_RAINBOW_CC Then Return True
+    If $iModelID = $GC_I_MODELID_PEPPERMINT_CC Then Return True
     
     Return False
 EndFunc ;==>IsEventItem
@@ -2065,7 +2069,8 @@ Func IsInsignia(ByRef $pItem)
 EndFunc ;==>IsInsignia
 
 Func IsRune(ByRef $pItem)
-    Local $sModstruct = GetModStruct($pItem), $iRarity = GetItemRarity($pItem)
+    Local $sModstruct = GetModStruct($pItem)
+    Local $iRarity = GetItemRarity($pItem)
 
     Switch $iRarity
         Case $GC_I_RARITY_BLUE
