@@ -32,6 +32,10 @@ Func IsUnchecked($hCbx)
     Return GUICtrlRead($hCbx) = $GUI_UNCHECKED
 EndFunc ;==>IsUnchecked
 
+Func SetCtrlData($hCtrl, $sData)
+    If $hCtrl > 0 Then GUICtrlSetData($hCtrl, $sData)
+EndFunc ;==>SetCtrlData
+
 ; Converts an Input in Seconds to a HH:MM:SS format
 Func GetTimeString($aSeconds)
     $aSeconds = Int($aSeconds) ; make sure the param is integer
