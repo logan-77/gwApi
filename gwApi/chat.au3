@@ -3,7 +3,7 @@
 ;~ send /stuck with rate limitting
 Func CheckStuck($iMinRng = 3000, $iMaxRng = 6000)
     Local Static $iRandom = Random($iMinRng, $iMaxRng, 1)
-    Local Static $hTimerStuck = TimerInit()   
+    Local Static $hTimerStuck = TimerInit()
 
     If TimerDiff($hTimerStuck) < $iRandom Then Return False
 

@@ -532,8 +532,8 @@ EndFunc ;==>GetQuantity
 ;~ Use Item in Inventory
 Func UseItemByModelID($aModelID)
 
-    Local $iSize = EnsureArray($aModelID)
     Local $pItem = GetItemInInventory($aModelID)
+    Local $iSize = EnsureArray($pItem)
 
     For $i = 0 To $iSize - 1
         If $pItem[$i] = 0 Then ContinueLoop

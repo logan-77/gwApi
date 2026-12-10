@@ -179,14 +179,17 @@ EndFunc ;==>GetIsMoving
 ;~ Description: Waits until an agent is moving (X or Y <> 0)
 Func WaitUntilMoving($pAgent = -2, $iTimeout = 1000, $iSleep = 50)
 
-    Local $hTimer = TimerInit()
+    Local $hTimer = TimerInit(), $iTimerDiff
 
     Do
         Sleep($iSleep)
-        If GetIsMoving($pAgent) Then Return SetExtended(1, Int(TimerDiff($hTimer)))
-    Until TimerDiff($hTimer) >= $iTimeout
+        $iTimerDiff = Int(TimerDiff($hTimer))
 
-    Return SetExtended(0, Int(TimerDiff($hTimer)))
+        If GetIsMoving($pAgent) Then Return SetExtended(1, $iTimerDiff)
+        
+    Until $iTimerDiff >= $iTimeout
+
+    Return SetExtended(0, $iTimerDiff)
 EndFunc ;==>WaitUntilMoving
 
 ;~ Description: Waits until an agent stops moving

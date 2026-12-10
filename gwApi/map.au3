@@ -100,11 +100,11 @@ EndFunc ;==>ResignAndReturn
 #EndRegion Travel
 
 ;~ Param: According to the Enum in constants.au3
-Func SetAnchorDistrict($iTargetDistrict)
+Func SetAnchorDistrict($iTargetDistrict, $iTargetMap = $GC_I_MAP_ID_GREAT_TEMPLE_OF_BALTHAZAR)
     If IsInTargetDistrict($iTargetDistrict) Then Return 1
 
-    Out("Traveling to GtoB.")
-    RndTravel($GC_I_MAP_ID_GREAT_TEMPLE_OF_BALTHAZAR, $iTargetDistrict)
+    Out("Traveling to Outpost.")
+    RndTravel($iTargetMap, $iTargetDistrict)
     Other_RndSleep(2000)
 
     Out("Going to Charselect.")
