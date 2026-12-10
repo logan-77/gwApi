@@ -1695,6 +1695,16 @@ Func GetGoldStorage()
     Return SetExtended($iGoldCharacter, $iGoldStorage)
 EndFunc ;==>GetGoldStorage
 
+;~ Description: Returns total amound of gold accessible to the character
+;~ GetGoldCharacter + GetGoldStorage
+Func GetGoldTotal()
+    Local $iGoldCharacter, $iGoldStorage
+
+    If Not GetGoldInfo($iGoldCharacter, $iGoldStorage) Then Return SetError(@error, 0, 0)
+    
+    Return $iGoldCharacter + $iGoldStorage
+EndFunc ;==>GetGoldTotal
+
 Func GetGoldInfo(ByRef $iGoldCharacter, ByRef $iGoldStorage)
     Local Static $tGoldInfo = DllStructCreate('dword GoldCharacter; dword GoldStorage')
     Local Static $iStructSize = DllStructGetSize($tGoldInfo)
