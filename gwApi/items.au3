@@ -2611,18 +2611,18 @@ Func HasInscription(ByRef $pItem, $sMods)
 
             Case "10blunt", "nottheface"
                 If CheckModStruct($sModStruct, "860332A50A0018A1") Then Return True
-            Case "10cold", "leafonthewind"
-                If CheckModStruct($sModStruct, "880332A50A0318A1") Then Return True
-            Case "10earth", "likearollingstone"
-                If CheckModStruct($sModStruct, "8A0332A50A0B18A1") Then Return True
-            Case "10fire", "sleepnowinthefire"
-                If CheckModStruct($sModStruct, "8E0332A50A0518A1") Then Return True
-            Case "10lightning", "ridersonthestorm"
-                If CheckModStruct($sModStruct, "8C0332A50A0418A1") Then Return True
             Case "10piercing", "throughthickandthin"
                 If CheckModStruct($sModStruct, "900332A50A0118A1") Then Return True
             Case "10slashing", "theriddleofsteel"
                 If CheckModStruct($sModStruct, "920332A50A0218A1") Then Return True
+            Case "10cold", "leafonthewind"
+                If CheckModStruct($sModStruct, "880332A50A0318A1") Then Return True
+            Case "10lightning", "ridersonthestorm"
+                If CheckModStruct($sModStruct, "8C0332A50A0418A1") Then Return True
+            Case "10fire", "sleepnowinthefire"
+                If CheckModStruct($sModStruct, "8E0332A50A0518A1") Then Return True
+            Case "10earth", "likearollingstone"
+                If CheckModStruct($sModStruct, "8A0332A50A0B18A1") Then Return True
                 
             Case "-2ench", "shelteredbyfaith"
                 If CheckModStruct($sModStruct, "A603322502008820") Then Return True
