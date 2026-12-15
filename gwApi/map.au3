@@ -177,3 +177,12 @@ Func IsInTargetDistrict($iTargetDistrict = $dis_europe)
     
     Return False
 EndFunc ;==>IsInTargetDistrict
+
+Func GetMapName($iMapID)
+    Local Static $iMaxMapID = UBound($g_as_MapLabels)
+
+    If $iMapID >= $iMaxMapID Then Return SetError(1, 0, $iMapID)
+    If $iMapID < 0 Then Return SetError(2, 0, $iMapID)
+    
+    Return String($g_as_MapLabels[$iMapID])
+EndFunc ;==>GetMapName
