@@ -36,43 +36,15 @@ Func SetCtrlData($hCtrl, $sData)
     If $hCtrl > 0 Then GUICtrlSetData($hCtrl, $sData)
 EndFunc ;==>SetCtrlData
 
-; Converts an Input in Seconds to a HH:MM:SS format
-Func GetTimeString($aSeconds)
-    $aSeconds = Int($aSeconds) ; make sure the param is integer
-    Local $tmpMinutes = Floor($aSeconds/60) ; total amount of minutes
-    Local $lHours = Floor($tmpMinutes/60) ; amount of hours, result
-    Local $lSeconds = $aSeconds - $tmpMinutes*60 ; seconds in the current minute, result
-    Local $lMinutes = $tmpMinutes - $lHours*60 ; minutes in the current hour, result
-    Local $lTimeString = ""
- 
-    If $lHours < 10 Then
-        If $lMinutes < 10 Then
-            If $lSeconds < 10 Then
-                $lTimeString = '0' & $lHours & ':0' & $lMinutes & ':0' & $lSeconds
-            ElseIf $lSeconds >= 10 Then
-                $lTimeString = '0' & $lHours & ':0' & $lMinutes & ':' & $lSeconds
-            EndIf
-        ElseIf $lMinutes >= 10 Then
-            If $lSeconds < 10 Then
-                $lTimeString = '0' & $lHours & ':' & $lMinutes & ':0' & $lSeconds
-            ElseIf $lSeconds >= 10 Then
-                $lTimeString = '0' & $lHours & ':' & $lMinutes & ':' & $lSeconds
-            EndIf
-        EndIf
-    ElseIf $lHours >= 10 Then
-        If $lMinutes < 10 Then
-            If $lSeconds < 10 Then
-                $lTimeString = $lHours & ':0' & $lMinutes & ':0' & $lSeconds
-            ElseIf $lSeconds >= 10 Then
-                $lTimeString = $lHours & ':0' & $lMinutes & ':' & $lSeconds
-            EndIf
-        ElseIf $lMinutes >= 10 Then
-            If $lSeconds < 10 Then
-                $lTimeString = $lHours & ':' & $lMinutes & ':0' & $lSeconds
-            ElseIf $lSeconds >= 10 Then
-                $lTimeString = $lHours & ':' & $lMinutes & ':' & $lSeconds
-            EndIf
-        EndIf
-    EndIf
-    Return $lTimeString
+; Converts an input in seconds to an HH:MM:SS string
+Func GetTimeString($vSeconds)
+    $vSeconds = Int($vSeconds)
+    If $vSeconds < 0 Then $vSeconds = 0
+    
+    Local $iTotalMinutes = Floor($vSeconds / 60)
+    Local $iHours = Floor($iTotalMinutes / 60)
+    Local $iMinutes = Mod($iTotalMinutes, 60)
+    Local $iSeconds = Mod($vSeconds, 60)
+
+    Return StringFormat("%02d:%02d:%02d", $iHours, $iMinutes, $iSeconds)
 EndFunc ;==> GetTimeString
