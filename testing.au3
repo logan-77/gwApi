@@ -19,10 +19,10 @@ Global $hWnd = 0, $gPID = 0
 
 #Region GUI
 $hGui = GUICreate("Testing", 300, 610, -1, -1)
-$cbx_char_select = GUICtrlCreateCombo("", 5, 5, 105, 25, BitOR($CBS_DROPDOWN, $CBS_AUTOHSCROLL))
+$cbx_char_select = GUICtrlCreateCombo("", 5, 5, 105, 25, $CBS_DROPDOWNLIST)
     GUICtrlSetData(-1, Scanner_GetLoggedCharNames())
 
-$lbl_status = GUICtrlCreateEdit("", 115, 5, 180, 600, 2097220)
+$lbl_status = GUICtrlCreateEdit("", 115, 5, 180, 600, BitOR($ES_MULTILINE, $ES_AUTOVSCROLL, $ES_READONLY, $WS_VSCROLL))
 $cbx_ontop = GUICtrlCreateCheckbox("Always On Top", 5, 130, 105, 17)
     GUICtrlSetOnEvent($cbx_ontop, "ToggleOnTop")
     GUICtrlSetState($cbx_ontop, $GUI_CHECKED)
