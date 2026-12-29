@@ -543,6 +543,35 @@ Func UseItemByModelID($aModelID)
     Other_PingSleep(100)
 EndFunc ;==>UseItemByModelID
 
+;~ Consume whole stack of Items
+Func ConsumeStack($aModelID, $iTimeout = 0)
+    Local $hTimer = TimerInit() ; timeout timer
+
+    Local $pItem = GetItemInInventory($aModelID)
+    Local $iSize = EnsureArray($pItem)
+
+    Local $iQuantity, $iSleep
+    
+    For $i = 0 To $iSize - 1 ; loop all stacks
+
+        If $pItem[$i] = 0 Then ContinueLoop
+        If $iTimeout > 0 And TimerDiff($hTimer) > $iTimeout Then Return
+
+        $iSleep = Other_GetPing() + 50
+
+        $iQuantity = GetItemQuantity($pItem[$i])
+
+        For $j = 1 To $iQuantity
+
+            If $iTimeout > 0 And TimerDiff($hTimer) > $iTimeout Then Return
+
+            Item_UseItem($pItem[$i])
+            Sleep($iSleep)
+
+        Next
+    Next
+EndFunc ;==>ConsumeStack
+
 ;~ Drops all Items to the ground.
 Func DropAll()
     If Not GetIsExplorable() Then Return
@@ -1992,11 +2021,11 @@ Func IsEventItem($iModelID)
     ; Pick up EVENT ITEMS, put semicolon(;) infront of the line, if you DON'T want do pick it up
     ; *******************************************************************************************
 
-    Local $model_id_rations = 38613
-    Local $model_id_compass = 38614
+    ;~ Local $model_id_rations = 38613
+    ;~ Local $model_id_compass = 38614
 
-    If $model_id_rations = $iModelID Then Return True
-    If $model_id_compass = $iModelID Then Return True
+    ;~ If $model_id_rations = $iModelID Then Return True
+    ;~ If $model_id_compass = $iModelID Then Return True
     
     ; Canthan New Year
     ;~ If $iModelID = $GC_I_MODELID_LUNAR_TOKEN Then Return True
@@ -2059,6 +2088,8 @@ Func IsEventItem($iModelID)
     If $iModelID = $GC_I_MODELID_WINTERGREEN_CC Then Return True
     If $iModelID = $GC_I_MODELID_RAINBOW_CC Then Return True
     If $iModelID = $GC_I_MODELID_PEPPERMINT_CC Then Return True
+
+    ;~ If $iModelID = $model_id_wintersday_gift Then Return True
     
     Return False
 EndFunc ;==>IsEventItem
