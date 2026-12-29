@@ -254,24 +254,29 @@ Func GetAgentMaxHP($iAgent = -2)
 EndFunc ;==>GetAgentMaxHP
 
 ;~ Description: Returns health of an agent. Returns 0 for NPC's
-Func GetHealth($iAgent = -2)
-    Local $lPtr = Agent_GetAgentPtr($iAgent)
-    Local $nHpPercent = Memory_Read($lPtr + $GC_I_OFFSET_AGENT_HP_PERCENT[0], $GC_I_OFFSET_AGENT_HP_PERCENT[1])
-    Local $nMaxHp = Memory_Read($lPtr + $GC_I_OFFSET_AGENT_MAX_HP[0], $GC_I_OFFSET_AGENT_MAX_HP[1])
-    Return $nHpPercent * $nMaxHp
-EndFunc ;==>GetHealth
+Func GetAgentHealth($pAgent = -2)
+    Local Static $tHealth = DllStructCreate('float HPPercent; dword MaxHP')
+    Local Static $iStructSize = DllStructGetSize($tHealth)
 
-;~ Description: Returns health of an agent. Returns 0 for NPC's
-;~ Func GetAgentHealth($iAgent = -2)
-;~     Local $lPtr = Agent_GetAgentPtr($iAgent)
-;~     Local $nHpPercent = Memory_Read($lPtr + $GC_I_OFFSET_AGENT_HP_PERCENT[0], $GC_I_OFFSET_AGENT_HP_PERCENT[1])
-;~     Local $nMaxHp = Memory_Read($lPtr + $GC_I_OFFSET_AGENT_MAX_HP[0], $GC_I_OFFSET_AGENT_MAX_HP[1])
-;~     Return $nHpPercent * $nMaxHp
-;~ EndFunc ;==>GetAgentHealth
+    $pAgent = Agent_GetAgentPtr($pAgent)
+    If $pAgent = 0 Then Return SetError(2, 0, 0)
+
+    Local $aCall = DllCall($g_h_Kernel32, "bool", "ReadProcessMemory", _
+                    "handle", $g_h_GWProcess, _
+                    "ptr", $pAgent + $GC_I_OFFSET_AGENT_HP_PERCENT[0], _
+                    "struct*", $tHealth, _
+                    "ulong_ptr", $iStructSize, _
+                    "ulong_ptr*", 0)
+    If @error Or Not $aCall[0] Then Return SetError(1, 0, 0)
+
+    Local $nHpPercent = DllStructGetData($tHealth, 1)
+    Local $nMaxHp = DllStructGetData($tHealth, 2)
+
+    Return Int($nHpPercent * $nMaxHp)
+EndFunc ;==>GetAgentHealth
 
 ;~ Description: Returns the level of an agent.
-Func GetLevel($iAgent = -2)
-    ;~ Return Memory_Read(Agent_GetAgentPtr($iAgent) + 0x110, "byte")
+Func GetAgentLevel($iAgent = -2)
     Return Memory_Read(Agent_GetAgentPtr($iAgent) + $GC_I_OFFSET_AGENT_LEVEL[0], $GC_I_OFFSET_AGENT_LEVEL[1])
 EndFunc ;==>GetLevel
 
