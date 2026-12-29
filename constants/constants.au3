@@ -416,4 +416,6 @@ Global Const $model_id_gothic_axe = 748
 Global Const $model_id_gothic_sword = 793
 Global Const $model_id_jug = 1023
 
+Global Const $model_id_wintersday_gift = 21491
+
 #EndRegion Item ModelID
