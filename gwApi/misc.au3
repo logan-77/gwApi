@@ -48,3 +48,8 @@ Func GetTimeString($vSeconds)
 
     Return StringFormat("%02d:%02d:%02d", $iHours, $iMinutes, $iSeconds)
 EndFunc ;==> GetTimeString
+
+;~ Description: Sleep a period of time, plus ping.
+Func PingSleep($iMsExtra = 0, $iPing = Other_GetPing())
+    Sleep($iPing + $iMsExtra)
+EndFunc ;==>PingSleep
