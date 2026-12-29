@@ -2,19 +2,19 @@
 #Region Instance
 ;~ Description: Returns current load-state.
 Func GetInstanceType()
-    Return Memory_Read($g_p_InstanceInfo + 0x4, "dword")
+    Return Memory_Read($g_p_InstanceInfo + 0x4, 'dword')
 EndFunc   ;==>GetInstanceType
 
 Func GetIsOutpost()
-    Return Memory_Read($g_p_InstanceInfo + 0x4, "dword") = 0
+    Return Memory_Read($g_p_InstanceInfo + 0x4, 'dword') = 0
 EndFunc
 
 Func GetIsExplorable()
-    Return Memory_Read($g_p_InstanceInfo + 0x4, "dword") = 1
+    Return Memory_Read($g_p_InstanceInfo + 0x4, 'dword') = 1
 EndFunc
 
 Func GetIsLoading()
-    Return Memory_Read($g_p_InstanceInfo + 0x4, "dword") = 2
+    Return Memory_Read($g_p_InstanceInfo + 0x4, 'dword') = 2
 EndFunc
 #EndRegion Instance
 
@@ -28,9 +28,15 @@ Func WaitMapIsLoaded($iTimeout = 30000)
 EndFunc ;==>WaitMapIsLoaded
 
 ;~ Customized Wrapper (added extra sleep)
-Func TravelTo($iMapID, $aLanguage = Map_GetCharacterInfo("Language"), $aRegion = Map_GetCharacterInfo("Region"), $aDistrict = 0, $aWaitToLoad = True)
-    Out("Travelling to " & $g_as_MapLabels[$iMapID])
-    Map_TravelTo($iMapID, $aLanguage, $aRegion, $aDistrict, $aWaitToLoad)
+Func TravelTo( _
+    $iMapID, _
+    $iLanguage = Map_GetCharacterInfo("Language"), _
+    $iRegion = Map_GetCharacterInfo("Region"), _
+    $aDistrict = 0, _
+    $bWaitToLoad = True)
+
+    Out("Travelling to " & GetMapName($iMapID))
+    Map_TravelTo($iMapID, $iLanguage, $iRegion, $aDistrict, $bWaitToLoad)
     Other_RndSleep(1000)
 EndFunc ;==>TravelTo
 
